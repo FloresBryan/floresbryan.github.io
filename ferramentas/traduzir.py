@@ -63,6 +63,7 @@ TEXTOS = {
     '>Máquina virtual<': '>Virtual machine<',
     '→ Abrir o playground': '→ Open the playground',
     '→ Ler o artigo': '→ Read the article (in Portuguese)',
+    '→ Extensão para VS Code': '→ VS Code extension',
     'Playground da Espiral com o código, a espiral do programa e a linha do tempo da execução': 'Espiral playground with the code, the program’s spiral and the execution timeline',
     # Monitor
     '06 · Observabilidade': '06 · Observability',
