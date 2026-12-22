@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana Clara Alcântara · Portfolio</title>
+<meta name="description" content="Computer Engineering student looking for an internship in software development, AI or IT. Projects: Tsumi, Sabi, Render farm, Error monitor and Photography analyzer.">
+<meta name="theme-color" content="#2B2D36">
+<link rel="canonical" href="https://anac-borba.github.io/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://anac-borba.github.io/">
+<link rel="alternate" hreflang="en" href="https://anac-borba.github.io/en/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B2D36'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23B9BEE8'%3EAC%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ana Clara Alcântara · Portfolio">
+<meta property="og:description" content="Computer Engineering. Projects in finance, AI, distributed systems and observability, all with tests and documentation.">
+<meta property="og:url" content="https://anac-borba.github.io/en/">
+<meta property="og:image" content="https://anac-borba.github.io/img/tsumi-inicio.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2B2D36;--ink:#ECEDF3;--muted:#A6A9BB;--acc:#B9BEE8;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;transition:background .5s}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.idioma{position:fixed;top:20px;right:22px;z-index:50;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;color:#e9e6f5;text-decoration:none;padding:9px 13px;border:1px solid rgba(233,230,245,.28);border-radius:999px;background:rgba(43,45,54,.55);backdrop-filter:blur(8px);transition:border-color .2s}
+.idioma:hover{border-color:rgba(233,230,245,.7)}
+</style>
+</head>
+<body>
+<a class="idioma" href="../" hreflang="pt-BR" lang="pt-BR">PT</a>
+<canvas id="gl" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0"></canvas>
+<div id="grain" aria-hidden="true"></div>
+
+
+<style>
+#grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#gl{transition:opacity .6s}
+</style>
+
+
+<style>
+main{position:relative;z-index:2}
+.hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4vw;align-items:center;padding:110px 6vw 60px;max-width:1360px;margin:0 auto}
+.hero h1 span{white-space:nowrap}
+@font-face{font-family:'Unbounded Contorno';font-weight:700;font-display:swap;src:url(../fonts/unbounded-700-contorno.woff2) format('woff2')}
+.hero h1{margin:0;font:700 clamp(26px,3.6vw,54px)/1.12 'Unbounded Contorno',Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 .o{color:transparent;-webkit-text-stroke:1.5px var(--acc)}
+.hero h1 .f{color:var(--acc)}
+.squig{display:block;width:min(420px,80%);height:16px;margin:6px 0 0;color:var(--acc);opacity:.7}
+.hero p{max-width:500px;margin:22px 0 0;font-size:18px;color:var(--ink)}
+.cta{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.cta a{color:var(--ink);text-decoration:none;font-weight:500;font-size:17px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.cta a:hover{color:var(--acc)}
+.cta a:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
+.stack{position:relative;height:460px;perspective:1400px;width:100%}
+.stack img{position:absolute;width:76%;border-radius:12px;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+.stack img:nth-child(1){left:0;top:30px;transform:rotateY(18deg) rotateX(6deg) translateZ(-80px)}
+.stack img:nth-child(2){right:0;top:110px;transform:rotateY(-14deg) rotateX(4deg)}
+.stack img:nth-child(3){left:14%;top:230px;width:58%;transform:rotateY(10deg) translateZ(60px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.stack{height:300px}}
+</style>
+<main>
+  <section class="hero" id="top">
+    <div>
+      <h1><span class="o">Ana Clara</span> <span class="f">Alcântara</span><br><span class="o">Computer</span> <span class="f">Engineering</span></h1>
+      <svg class="squig" viewBox="0 0 420 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q 17.5 0 35 8 T 70 8 T 105 8 T 140 8 T 175 8 T 210 8 T 245 8 T 280 8 T 315 8 T 350 8 T 385 8 T 420 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+      <p>Computer Engineering student and technical support intern. I build systems, artificial intelligence tools and image analysis applications.</p>
+      <div class="cta"><a href="#projetos">→ See the projects</a><a href="#contato">→ Get in touch</a></div>
+    </div>
+    <div class="stack" aria-hidden="true"><img src="../img/renderfarm.jpg" alt=""><img src="../img/analisador.jpg" alt=""><img src="../img/tsumi-inicio.jpg" alt=""></div>
+  </section>
+
+  <style>
+  .proj{min-height:100vh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5vw;align-items:center;padding:80px 6vw;max-width:1320px;margin:0 auto}
+  .proj:nth-of-type(odd){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .proj:nth-of-type(odd) .txt{order:2}
+  @media(max-width:860px){.proj,.proj:nth-of-type(odd){grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(odd) .txt{order:0}}
+  .num{font:700 15px Unbounded,sans-serif;color:var(--acc);letter-spacing:.04em}
+  .proj h2{margin:8px 0 14px;font:700 clamp(32px,4.2vw,56px)/1.05 'Unbounded Contorno',Unbounded,sans-serif;text-transform:uppercase}
+  .proj h2 span{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+  .proj p{color:var(--muted);margin:0 0 16px;font-size:17px;max-width:46ch}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .tags span{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+  .proj .link{margin-right:18px;color:var(--acc);text-decoration:none;font-weight:500}
+  .shot{perspective:1600px}
+  .frame{border-radius:14px;overflow:hidden;transform-origin:50% 100%;will-change:transform;background:#1c1d24;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.45)}
+  
+  .txt{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+  .txt.in{opacity:1;transform:none}
+  .lumon{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:32px;background:linear-gradient(160deg,#343744,#23252e)}
+  .lumon b{font:400 64px 'Instrument Serif',serif;color:var(--acc);display:block}
+  .lumon small{color:var(--muted)}
+  </style>
+  <div id="projetos">
+    <section class="proj"><div class="txt"><div class="num">01 · Personal finance</div><h2>Tsu<span>mi</span></h2><p>Personal finance application that retrieves bank transactions through Open Finance and organizes them by category automatically. It works in read-only mode and has biometric authentication (WebAuthn) implemented from scratch.</p><div class="tags"><span>TypeScript</span><span>WebAuthn</span><span>59 tests and an end-to-end test</span></div><a class="link" href="https://anac-borba.github.io/Tsumi/">→ Open the demo</a> <a class="link" href="https://github.com/anac-borba/Tsumi">→ View on GitHub</a></div>
+      <div class="shot"><div class="frame"><img src="../img/tsumi-inicio.jpg" alt="Tsumi home screen on desktop, showing how much is left to spend this month" loading="lazy"></div></div></section>
+<style>
+  .cine{max-width:1320px;margin:0 auto;padding:100px 6vw}
+  .cine h2{margin:8px 0 14px;font:700 clamp(28px,4.2vw,56px)/1.05 'Unbounded Contorno',Unbounded,sans-serif;text-transform:uppercase}
+  .cine h2 span{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+  .cine p{color:var(--muted);margin:0 0 16px;font-size:17px;max-width:56ch}
+  .cine .link{margin-right:18px;color:var(--acc);text-decoration:none;font-weight:500}
+  .cine h3{margin:0 0 6px;font:700 19px/1.3 Unbounded,sans-serif}
+  .cine img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.4)}
+  .cine .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 4vw;margin-top:44px}
+  .cine .grade img{aspect-ratio:16/10;object-fit:cover;object-position:top;margin-bottom:20px;transition:transform .4s ease}
+  .cine article:hover img{transform:translateY(-6px)}
+  @media(max-width:860px){.cine .grade{grid-template-columns:minmax(0,1fr)}}
+  </style>
+    <section class="cine"><div class="txt"><div class="num">02 · Film</div><h2>Film <span>tools</span></h2><p>Four tools that follow the image of a film, from reference study to color grading. All of them run in the browser, without uploading files to a server.</p></div><div class="grade">
+      <article><img src="../img/analisador.jpg" alt="Analyzer showing a 2.39:1 letterbox, the subject on the left third and the palette" loading="lazy"><h3>Photography Analyzer</h3><p>Measures aspect ratio, composition, palette and light direction in film frames and clips.</p><a class="link" href="https://anac-borba.github.io/Analisador-de-Fotografia/">→ Open</a> <a class="link" href="https://github.com/anac-borba/Analisador-de-Fotografia">→ View on GitHub</a></article>
+      <article><img src="../img/previs.jpg" alt="Previs with the set view, the camera frustum and the 2.39:1 framing" loading="lazy"><h3>Previs 3D</h3><p>Builds the scene in 3D and shows the exact framing of a real lens and sensor.</p><a class="link" href="https://anac-borba.github.io/Previs-3D/">→ Open</a> <a class="link" href="https://github.com/anac-borba/Previs-3D">→ View on GitHub</a></article>
+      <article><img src="../img/continuidade.jpg" alt="Comparator with two takes overlaid by a curtain and three numbered differences" loading="lazy"><h3>Continuity</h3><p>Compares two takes of the same shot and points out props, wardrobe, light and camera changes.</p><a class="link" href="https://anac-borba.github.io/Comparador-de-Continuidade/">→ Open</a> <a class="link" href="https://github.com/anac-borba/Comparador-de-Continuidade">→ View on GitHub</a></article>
+      <article><img src="../img/lut.jpg" alt="LUT generator comparing before and after a teal and orange look" loading="lazy"><h3>LUT Generator</h3><p>Copies the look of a reference image and generates a LUT for DaVinci Resolve and Premiere.</p><a class="link" href="https://anac-borba.github.io/Gerador-de-LUT/">→ Open</a> <a class="link" href="https://github.com/anac-borba/Gerador-de-LUT">→ View on GitHub</a></article>
+    </div></section>
+    <section class="proj"><div class="txt"><div class="num">03 · Distributed systems</div><h2>Render <span>farm</span></h2><p>System that distributes Blender animation rendering across several computers. When a machine fails, its pending tasks are redistributed automatically, with no lost or duplicated frames.</p><div class="tags"><span>Python</span><span>FastAPI</span><span>SQLite</span></div><a class="link" href="https://github.com/anac-borba/render-farm">→ View on GitHub</a></div>
+      <div class="shot"><div class="frame"><img src="../img/renderfarm.jpg" alt="Render farm dashboard with three machines and the frame grid" loading="lazy"></div></div></section>
+    <section class="proj"><div class="txt"><div class="num">04 · Distributed consensus</div><h2>KV <span>Raft</span></h2><p>Distributed key-value database with the Raft consensus algorithm implemented from scratch in Go. Nodes elect a leader, replicate a log and keep working when part of the cluster goes down, without losing committed writes. The demo runs the cluster in the browser through WebAssembly.</p><div class="tags"><span>Go</span><span>Raft</span><span>WebAssembly</span></div><a class="link" href="https://anac-borba.github.io/kv-raft/">→ Open the demo</a> <a class="link" href="https://github.com/anac-borba/kv-raft">→ View on GitHub</a></div>
+      <div class="shot"><div class="frame"><img src="../img/kvraft.jpg" alt="KV Raft demo with five nodes, one offline, the new leader and each node’s log" loading="lazy"></div></div></section>
+    <section class="proj"><div class="txt"><div class="num">05 · Programming languages</div><h2>Espi<span>ral</span></h2><p>Programming language in Portuguese, inspired by Outer Wilds, with its own bytecode compiler and virtual machine. Programs can run inside a time loop, where only what is remembered survives, and use quantum values that are only defined when observed. The code is also drawn as a spiral, and a debugger can go back in time step by step.</p><div class="tags"><span>TypeScript</span><span>Compilers</span><span>Virtual machine</span></div><a class="link" href="https://anac-borba.github.io/Espiral/">→ Open the playground</a> <a class="link" href="https://github.com/anac-borba/Espiral">→ View on GitHub</a></div>
+      <div class="shot"><div class="frame"><img src="../img/espiral.jpg" alt="Espiral playground with the code, the program’s spiral and the execution timeline" loading="lazy"></div></div></section>
+    <section class="proj"><div class="txt"><div class="num">06 · Observability</div><h2>Error <span>monitor</span></h2><p>Platform that captures errors in users’ browsers, groups occurrences with the same cause and sends alerts for new or recurring failures. Personal data, such as e-mail addresses and Brazilian ID numbers, is removed before storage.</p><div class="tags"><span>Node</span><span>TypeScript</span><span>Privacy (LGPD)</span></div><a class="link" href="https://github.com/anac-borba/monitor-de-erros">→ View on GitHub</a></div>
+      <div class="shot"><div class="frame"><img src="../img/monitor.jpg" alt="Monitor dashboard with grouped errors and the detail of one error" loading="lazy"></div></div></section>
+    <section class="proj"><div class="txt"><div class="num">07 · Artificial intelligence</div><h2>Sa<span>bi</span></h2><p>Knowledge base with an artificial intelligence assistant, inspired by the routine of a technical support team. It brings together guides, hybrid search that explains its results, reply drafts and search quality metrics. The public version uses fictional data only.</p><div class="tags"><span>React</span><span>Hybrid search</span><span>WCAG AA accessibility</span></div><a class="link" href="https://anac-borba.github.io/Sabi/">→ Open the demo</a> <a class="link" href="https://github.com/anac-borba/Sabi">→ View on GitHub</a></div>
+      <div class="shot"><div class="frame"><img src="../img/sabi.jpg" alt="Sabi home screen with sample questions and search" loading="lazy"></div></div></section>
+  </div>
+
+  <style>
+  #contato{min-height:70vh;display:grid;place-items:center;text-align:center;padding:80px 6vw}
+  #contato h2{margin:0 0 16px;font:700 clamp(30px,5vw,64px)/1.05 Unbounded,sans-serif;text-transform:uppercase}
+  #contato a{color:var(--acc);font-size:18px}
+  footer{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--muted);padding:24px}
+  </style>
+  <section id="contato"><div><h2>Contact</h2><p style="color:var(--muted);margin:0 0 14px">I am looking for internship opportunities in software development, artificial intelligence or information technology.</p><a href="https://github.com/anac-borba">GitHub</a> <span style="color:var(--muted);margin:0 10px">·</span> <a href="https://www.linkedin.com/in/anaalcantara03/">LinkedIn</a> <span style="color:var(--muted);margin:0 10px">·</span> <a href="mailto:anaclaraborbaa@gmail.com">E-mail</a> <span style="color:var(--muted);margin:0 10px">·</span> <a href="../curriculo-ana-clara-alcantara.pdf" target="_blank" rel="noopener">Résumé (PT)</a> <span style="color:var(--muted);margin:0 10px">·</span> <a href="../resume-ana-clara-alcantara.pdf" target="_blank" rel="noopener">Resume</a></div></section>
+</main>
+<footer>Built by Ana Clara Alcântara · 2026</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const body = document.body;
+
+// Textos entram quando aparecem na tela.
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.3 });
+document.querySelectorAll('.txt').forEach((t) => io.observe(t));
+
+// Prints inclinam e endireitam conforme a seção passa pela tela.
+const frames = [...document.querySelectorAll('.proj .frame')];
+function tilt() {
+  const h = innerHeight;
+  frames.forEach((f, i) => {
+    const r = f.getBoundingClientRect(), p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / h)); // -1 em cima, 0 no centro, 1 embaixo
+    const side = i % 2 ? -1 : 1;
+    f.style.transform = reduce ? 'none' : `rotateX(${p * 22}deg) rotateY(${p * 16 * side}deg) translateY(${p * 60}px) scale(${1 - Math.abs(p) * 0.08})`;
+  });
+}
+
+// Direção "Formas": tubos brilhantes flutuando, reagindo ao mouse e à rolagem.
+const canvas = document.getElementById('gl');
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { canvas.remove(); }
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+camera.position.set(0, 0, 18);
+const blobs = [];
+if (renderer) {
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  scene.add(new THREE.AmbientLight('#8a8fb0', 0.35));
+  const key = new THREE.DirectionalLight('#ffffff', 0.9); key.position.set(-5, 8, 10); scene.add(key);
+  [['#ffffff', 6, 6, 8], ['#c7ccff', -8, -4, 6], ['#ffffff', 0, 10, 4]].forEach(([c, x, y, z]) => { const l = new THREE.PointLight(c, 0.9, 40); l.position.set(x, y, z); scene.add(l); });
+  const mat = new THREE.MeshPhysicalMaterial({ color: '#2f313b', roughness: 0.32, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.08 });
+  let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const spots = [[-10.5, 5.5], [10.5, 5], [-10.5, -5], [10, -5.8], [1, 9.5], [-3, -9.8]]; // nas bordas, longe do texto
+  spots.forEach(([x, y], k) => {
+    const pts = []; for (let i = 0; i < 5; i++) pts.push(new THREE.Vector3((rnd() - 0.5) * 6, (rnd() - 0.5) * 5, (rnd() - 0.5) * 3));
+    const radius = 0.9 + rnd() * 0.5;
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, radius, 32, false), mat);
+    [pts[0], pts[4]].forEach((p) => { const c = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 16), mat); c.position.copy(p); m.add(c); }); // pontas arredondadas
+    m.position.set(x, y, -2 - rnd() * 3); m.userData = { x, y, r: rnd() * 6, sp: 0.15 + rnd() * 0.2 };
+    scene.add(m); blobs.push(m);
+  });
+}
+const mouse = { x: 0, y: 0 };
+addEventListener('pointermove', (e) => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; });
+function resize() { if (!renderer) return; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.position.z = innerWidth < 700 ? 26 : 18; camera.updateProjectionMatrix(); }
+function frame(ms) {
+  const t = ms / 1000, sc = scrollY / innerHeight;
+  if (renderer) {
+    blobs.forEach((b, i) => { const u = b.userData, k = reduce ? 0 : t * u.sp;
+      b.rotation.set(u.r + k * 0.6 + sc * 0.15, u.r * 0.7 + k * 0.4 + mouse.x * 0.4, k * 0.3);
+      b.position.set(u.x + Math.sin(k + i) * 0.4 + mouse.x * (1 + i % 3), u.y + Math.cos(k * 0.8 + i) * 0.4 - mouse.y * (1 + i % 2) + sc * (i % 2 ? 0.35 : 0.2), b.position.z); });
+    renderer.render(scene, camera);
+  }
+  tilt();
+  requestAnimationFrame(frame);
+}
+addEventListener('resize', resize); resize(); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
