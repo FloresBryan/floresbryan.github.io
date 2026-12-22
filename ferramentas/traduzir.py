@@ -62,6 +62,7 @@ TEXTOS = {
     '>Compiladores<': '>Compilers<',
     '>Máquina virtual<': '>Virtual machine<',
     '→ Abrir o playground': '→ Open the playground',
+    '→ Ler o artigo': '→ Read the article (in Portuguese)',
     'Playground da Espiral com o código, a espiral do programa e a linha do tempo da execução': 'Espiral playground with the code, the program’s spiral and the execution timeline',
     # Monitor
     '06 · Observabilidade': '06 · Observability',
@@ -95,7 +96,7 @@ def main():
             sys.exit(f'Texto não encontrado em index.html: {pt[:60]}')
         en = en.replace(pt, ing)
     # caminhos relativos passam a apontar um nível acima
-    en = re.sub(r'(src|href)="(img/|fonts/|curriculo-|resume-)', r'\1="../\2', en)
+    en = re.sub(r'(src|href)="(img/|fonts/|curriculo-|resume-|artigos/)', r'\1="../\2', en)
     en = en.replace('url(fonts/', 'url(../fonts/')
     en = en.replace('content="https://anac-borba.github.io/"', 'content="https://anac-borba.github.io/en/"')
     en = en.replace('<link rel="canonical" href="https://anac-borba.github.io/">', '<link rel="canonical" href="https://anac-borba.github.io/en/">')

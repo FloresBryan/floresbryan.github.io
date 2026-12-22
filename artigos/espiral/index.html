@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como fiz uma linguagem de programação · Ana Clara Alcântara</title>
+<meta name="description" content="Do analisador léxico à máquina virtual: como construí a Espiral, uma linguagem de programação em português inspirada em Outer Wilds.">
+<meta property="og:title" content="Como fiz uma linguagem de programação">
+<meta property="og:description" content="Do analisador léxico à máquina virtual: como construí a Espiral, uma linguagem em português inspirada em Outer Wilds.">
+<meta property="og:image" content="https://anac-borba.github.io/img/espiral.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B2D36'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23B9BEE8'%3EAC%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#2B2D36;color:#e9e6f5;font:18px/1.75 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:72px 24px 96px}
+a{color:#b9bee8}
+.voltar{font-size:14px;color:#a9a6bb;text-decoration:none}
+.voltar:hover{color:#e9e6f5}
+.rot{margin-top:48px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#b9bee8;font-weight:600}
+h1{font-family:Unbounded,Inter,sans-serif;font-weight:600;font-size:clamp(32px,5vw,48px);line-height:1.1;letter-spacing:-.01em;margin:12px 0 18px}
+.lead{font-size:20px;color:#c9c6da}
+.meta{font-size:14px;color:#8f8ca3;margin-bottom:40px}
+h2{font-size:24px;margin:52px 0 10px;letter-spacing:-.01em}
+p{margin:0 0 18px}
+code{font:15px 'JetBrains Mono',monospace;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:5px}
+pre{background:#1f2028;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px 20px;overflow:auto;font:14.5px/1.7 'JetBrains Mono',monospace;margin:0 0 22px}
+pre code{background:none;padding:0}
+figure{margin:28px 0}
+figure img{width:100%;border-radius:12px;display:block}
+figcaption{font-size:14px;color:#8f8ca3;margin-top:8px}
+ol,ul{padding-left:22px;margin:0 0 18px}
+li{margin-bottom:6px}
+.fim{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:16px}
+</style>
+</head>
+<body>
+<main>
+<a class="voltar" href="../../">← Voltar ao portfólio</a>
+<div class="rot">Artigo · Espiral</div>
+<h1>Como fiz uma linguagem de programação</h1>
+<p class="lead">Do primeiro caractere lido até uma máquina virtual que esquece tudo no fim de cada volta: o caminho para construir a Espiral do zero.</p>
+<div class="meta">Ana Clara Alcântara · dezembro de 2026</div>
+
+<p>Em Outer Wilds, o sol explode a cada 22 minutos e o universo recomeça. A única coisa que sobrevive é o que você aprendeu. Os nomai, uma civilização antiga do jogo, deixaram conversas escritas em espirais que se ramificam pelas paredes. Eu queria saber como seria uma linguagem de programação que funcionasse assim, e decidi construí-la sem usar nenhuma biblioteca de parsing ou interpretação.</p>
+
+<pre><code>lembrar descobertas = []
+ciclo
+  planeta = sistema[ciclo_atual() - 1]
+  se planeta.agua
+    descobertas.adicionar(planeta.nome)
+  senao
+    supernova
+  fim
+  escapar
+fim</code></pre>
+
+<p>Nesse trecho, tudo o que é criado dentro do <code>ciclo</code> some no fim de cada volta. Só <code>descobertas</code> sobrevive, porque foi guardada com <code>lembrar</code>. Já <code>supernova</code> encerra a volta na hora, como o sol explodindo, e <code>escapar</code> sai do loop.</p>
+
+<h2>1. De texto para tokens</h2>
+<p>O primeiro passo é o analisador léxico: ele lê o código letra por letra e agrupa em <em>tokens</em>, como palavras-chave, nomes, números e textos. Foi aqui que decidi aceitar as palavras-chave com e sem acento (<code>senão</code> e <code>senao</code>), porque exigir um ou outro só cria erros bobos para quem está começando.</p>
+
+<h2>2. De tokens para uma árvore</h2>
+<p>O parser transforma a sequência de tokens em uma árvore sintática, que representa a estrutura do programa: este <code>se</code> tem esta condição e este bloco; esta conta soma estas duas coisas. Usei descida recursiva, em que cada regra da gramática vira uma função. A precedência dos operadores fica nas funções que chamam umas às outras, do <code>ou</code> até a multiplicação.</p>
+<p>Os textos com interpolação (<code>"Olá, {nome}!"</code>) foram a parte mais curiosa: o parser abre um mini-parser só para o que está entre as chaves.</p>
+
+<h2>3. Por que compilar em vez de interpretar a árvore</h2>
+<p>O jeito mais simples de rodar um programa é percorrer a árvore e executar cada nó. Mas eu precisava pausar a execução no meio, por três motivos: limitar quantos passos cada volta do ciclo pode dar, alternar entre tarefas que rodam ao mesmo tempo e gravar cada passo para um depurador que volta no tempo.</p>
+<p>Por isso, o compilador transforma a árvore em <em>bytecode</em>, uma lista de instruções simples como <code>CARREGAR</code>, <code>BINARIO</code> e <code>PULAR</code>. Uma máquina virtual de pilha executa essas instruções uma a uma. Pausar vira só guardar onde parou.</p>
+
+<h2>4. O loop temporal</h2>
+<p>Cada volta do ciclo roda em um escopo novo, que é jogado fora no fim. A instrução <code>lembrar</code> cria a variável no escopo de fora, só na primeira volta. Se uma volta passa de 220 mil passos, ela termina sozinha com a mensagem "o sol explodiu", o que também impede loops infinitos de travarem o navegador.</p>
+<p>O verificador de tipos conhece essa regra: se você usa depois do ciclo uma variável criada dentro dele, ele avisa e sugere usar <code>lembrar</code>.</p>
+
+<h2>5. Valores quânticos e sinais</h2>
+<p>Inspirada na Lua Quântica do jogo, a linguagem tem valores em superposição: <code>quantico ["norte", "sul"]</code> vale as duas coisas ao mesmo tempo, e as contas acontecem em todas as possibilidades. <code>observar</code> escolhe uma, com um sorteio de semente fixa para que o resultado seja sempre o mesmo nos testes.</p>
+<p>Os sinais permitem que partes do programa conversem por frequências. Cada <code>transmitir</code> cria uma tarefa com a própria pilha, e a máquina virtual alterna entre elas a cada três instruções. Se todas ficarem esperando, o programa avisa: "silêncio no sistema solar".</p>
+
+<h2>6. O programa como espiral</h2>
+<figure><img src="demo.gif" alt="O playground: a espiral de pó acende enquanto o programa roda, e a linha do tempo volta passo a passo" loading="lazy"><figcaption>No playground, cada instrução vira um ponto da espiral e acende quando executa.</figcaption></figure>
+<p>Cada instrução vira um ponto de uma espiral de Arquimedes que cresce do centro, e cada bloco abre uma espiral menor girando no sentido contrário, como as conversas nomai. Os pontos são desenhados como grãos de pó, e acendem na ordem em que o programa roda.</p>
+
+<h2>7. Ferramentas em volta</h2>
+<p>Uma linguagem só é usável com ferramentas. A Espiral tem formatador, REPL, verificação de tipos, uma extensão para o VS Code (com um servidor de linguagem que dá erros, autocompletar e dicas enquanto você digita) e uma expedição em oito planetas que ensina a linguagem, cada um com verificação automática da resposta.</p>
+
+<h2>O que aprendi</h2>
+<ul>
+<li><strong>A arquitetura certa deixa os recursos baratos.</strong> Escolher bytecode no começo fez o depurador, o limite de passos e a concorrência saírem quase de graça.</li>
+<li><strong>Testes de linguagem são exemplos.</strong> Cada recurso tem programas pequenos com a saída esperada, e todos os exemplos do repositório rodam nos testes.</li>
+<li><strong>Erros são interface.</strong> Uma mensagem que diz a linha e sugere o nome certo ("Você quis dizer <code>planeta</code>?") vale mais do que muitos recursos novos.</li>
+</ul>
+
+<div class="fim">O código está no <a href="https://github.com/anac-borba/Espiral">GitHub</a>, com as <a href="https://github.com/anac-borba/Espiral/tree/main/docs/decisoes">decisões técnicas</a> registradas. Dá para testar no <a href="https://anac-borba.github.io/Espiral/">playground</a>.</div>
+</main>
+</body>
+</html>
