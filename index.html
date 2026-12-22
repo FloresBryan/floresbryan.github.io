@@ -40,7 +40,8 @@ img{max-width:100%;display:block}
 main{position:relative;z-index:2}
 .hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4vw;align-items:center;padding:110px 6vw 60px;max-width:1360px;margin:0 auto}
 .hero h1 span{white-space:nowrap}
-.hero h1{margin:0;font:700 clamp(26px,3.6vw,54px)/1.12 Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+@font-face{font-family:'Unbounded Contorno';font-weight:700;font-display:swap;src:url(fonts/unbounded-700-contorno.woff2) format('woff2')}
+.hero h1{margin:0;font:700 clamp(26px,3.6vw,54px)/1.12 'Unbounded Contorno',Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
 .hero h1 .o{color:transparent;-webkit-text-stroke:1.5px var(--acc)}
 .hero h1 .f{color:var(--acc)}
 .squig{display:block;width:min(420px,80%);height:16px;margin:6px 0 0;color:var(--acc);opacity:.7}
@@ -73,7 +74,7 @@ main{position:relative;z-index:2}
   .proj:nth-of-type(odd) .txt{order:2}
   @media(max-width:860px){.proj,.proj:nth-of-type(odd){grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(odd) .txt{order:0}}
   .num{font:700 15px Unbounded,sans-serif;color:var(--acc);letter-spacing:.04em}
-  .proj h2{margin:8px 0 14px;font:700 clamp(32px,4.2vw,56px)/1.05 Unbounded,sans-serif;text-transform:uppercase}
+  .proj h2{margin:8px 0 14px;font:700 clamp(32px,4.2vw,56px)/1.05 'Unbounded Contorno',Unbounded,sans-serif;text-transform:uppercase}
   .proj h2 span{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
   .proj p{color:var(--muted);margin:0 0 16px;font-size:17px;max-width:46ch}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
@@ -89,7 +90,7 @@ main{position:relative;z-index:2}
   .lumon small{color:var(--muted)}
   </style>
   <div id="projetos">
-    <section class="proj"><div class="txt"><div class="num">01 · Finanças pessoais</div><h2>Tsu<span>mi</span></h2><p>Aplicação de finanças pessoais que obtém as transações bancárias por meio do Open Finance e as organiza automaticamente por categoria. Opera somente em modo de leitura e conta com autenticação biométrica (WebAuthn) implementada do zero.</p><div class="tags"><span>TypeScript</span><span>WebAuthn</span><span>45 testes e teste de ponta a ponta</span></div><a class="link" href="https://anac-borba.github.io/Tsumi/">→ Abrir a demonstração</a> <a class="link" href="https://github.com/anac-borba/Tsumi">→ Ver no GitHub</a></div>
+    <section class="proj"><div class="txt"><div class="num">01 · Finanças pessoais</div><h2>Tsu<span>mi</span></h2><p>Aplicação de finanças pessoais que obtém as transações bancárias por meio do Open Finance e as organiza automaticamente por categoria. Opera somente em modo de leitura e conta com autenticação biométrica (WebAuthn) implementada do zero.</p><div class="tags"><span>TypeScript</span><span>WebAuthn</span><span>55 testes e teste de ponta a ponta</span></div><a class="link" href="https://anac-borba.github.io/Tsumi/">→ Abrir a demonstração</a> <a class="link" href="https://github.com/anac-borba/Tsumi">→ Ver no GitHub</a></div>
       <div class="shot"><div class="frame"><img src="img/tsumi-inicio.jpg" alt="Tela inicial do Tsumi no computador, com o quanto ainda dá para gastar no mês" loading="lazy"></div></div></section>
     <section class="proj"><div class="txt"><div class="num">02 · Análise de imagem</div><h2>Anali<span>sador</span></h2><p>Ferramenta que analisa a fotografia de quadros e trechos de filmes, identificando proporção de tela, composição, paleta de cores e direção da luz. Em vídeos, detecta os cortes e separa os planos. Todo o processamento ocorre no navegador.</p><div class="tags"><span>JavaScript</span><span>Visão computacional</span><span>Processamento no navegador</span></div><a class="link" href="https://anac-borba.github.io/Analisador-de-Fotografia/">→ Abrir o analisador</a></div>
       <div class="shot"><div class="frame"><img src="img/analisador.jpg" alt="Analisador mostrando letterbox 2,39:1, sujeito no terço esquerdo e paleta" loading="lazy"></div></div></section>
