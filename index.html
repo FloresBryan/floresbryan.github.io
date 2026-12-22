@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana Clara Alcantara · Portfólio</title>
+<meta name="claude:search" content="Portfólio de uma estudante de Engenharia de Computação, com formas 3D brilhantes flutuando sobre cinza azulado e tipografia larga vazada. No topo, prints de três projetos em leque 3D; os prints entram inclinados e se endireitam conforme a página desce. Parecido com portfólios de designers e desenvolvedores front-end.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2B2D36;--ink:#ECEDF3;--muted:#A6A9BB;--acc:#B9BEE8;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;transition:background .5s}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0"></canvas>
+<div id="grain" aria-hidden="true"></div>
+
+
+<style>
+#grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#gl{transition:opacity .6s}
+</style>
+
+
+<style>
+main{position:relative;z-index:2}
+.hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4vw;align-items:center;padding:110px 6vw 60px;max-width:1360px;margin:0 auto}
+.hero h1 span{white-space:nowrap}
+.hero h1{margin:0;font:700 clamp(26px,3.6vw,54px)/1.12 Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 .o{color:transparent;-webkit-text-stroke:1.5px var(--acc)}
+.hero h1 .f{color:var(--acc)}
+.squig{display:block;width:min(420px,80%);height:16px;margin:6px 0 0;color:var(--acc);opacity:.7}
+.hero p{max-width:500px;margin:22px 0 0;font-size:18px;color:var(--ink)}
+.cta{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.cta a{color:var(--ink);text-decoration:none;font-weight:500;font-size:17px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.cta a:hover{color:var(--acc)}
+.cta a:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
+.stack{position:relative;height:460px;perspective:1400px;width:100%}
+.stack img{position:absolute;width:76%;border-radius:12px;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+.stack img:nth-child(1){left:0;top:30px;transform:rotateY(18deg) rotateX(6deg) translateZ(-80px)}
+.stack img:nth-child(2){right:0;top:110px;transform:rotateY(-14deg) rotateX(4deg)}
+.stack img:nth-child(3){left:14%;top:230px;width:58%;transform:rotateY(10deg) translateZ(60px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.stack{height:300px}}
+</style>
+<main>
+  <section class="hero" id="top">
+    <div>
+      <h1><span class="o">Ana Clara</span> <span class="f">Alcantara</span><br><span class="o">Engenharia de</span> <span class="f">Computação</span></h1>
+      <svg class="squig" viewBox="0 0 420 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q 17.5 0 35 8 T 70 8 T 105 8 T 140 8 T 175 8 T 210 8 T 245 8 T 280 8 T 315 8 T 350 8 T 385 8 T 420 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+      <p>Estudante de Engenharia de Computação e estagiária de suporte técnico. Desenvolvo sistemas, ferramentas de inteligência artificial e aplicações voltadas à análise de imagem.</p>
+      <div class="cta"><a href="#projetos">→ Conhecer os projetos</a><a href="#contato">→ Entrar em contato</a></div>
+    </div>
+    <div class="stack" aria-hidden="true"><img src="img/renderfarm.jpg" alt=""><img src="img/analisador.jpg" alt=""><img src="img/tsumi-inicio.jpg" alt=""></div>
+  </section>
+
+  <style>
+  .proj{min-height:100vh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5vw;align-items:center;padding:80px 6vw;max-width:1320px;margin:0 auto}
+  .proj:nth-of-type(odd){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .proj:nth-of-type(odd) .txt{order:2}
+  @media(max-width:860px){.proj,.proj:nth-of-type(odd){grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(odd) .txt{order:0}}
+  .num{font:700 15px Unbounded,sans-serif;color:var(--acc);letter-spacing:.04em}
+  .proj h2{margin:8px 0 14px;font:700 clamp(32px,4.2vw,56px)/1.05 Unbounded,sans-serif;text-transform:uppercase}
+  .proj h2 span{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+  .proj p{color:var(--muted);margin:0 0 16px;font-size:17px;max-width:46ch}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .tags span{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+  .proj .link{color:var(--acc);text-decoration:none;font-weight:500}
+  .shot{perspective:1600px}
+  .frame{border-radius:14px;overflow:hidden;transform-origin:50% 100%;will-change:transform;background:#1c1d24;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.45)}
+  
+  .txt{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+  .txt.in{opacity:1;transform:none}
+  .lumon{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:32px;background:linear-gradient(160deg,#343744,#23252e)}
+  .lumon b{font:400 64px 'Instrument Serif',serif;color:var(--acc);display:block}
+  .lumon small{color:var(--muted)}
+  </style>
+  <div id="projetos">
+    <section class="proj"><div class="txt"><div class="num">01 · Finanças pessoais</div><h2>Tsu<span>mi</span></h2><p>Aplicação de finanças pessoais que obtém as transações bancárias por meio do Open Finance e as organiza automaticamente por categoria. Opera somente em modo de leitura e conta com autenticação biométrica (WebAuthn) implementada do zero.</p><div class="tags"><span>TypeScript</span><span>WebAuthn</span><span>33 testes automatizados</span></div><a class="link" href="https://github.com/anac-borba/Tsumi">→ Ver no GitHub</a></div>
+      <div class="shot"><div class="frame"><img src="img/tsumi-inicio.jpg" alt="Tela inicial do Tsumi no computador, com o quanto ainda dá para gastar no mês" loading="lazy"></div></div></section>
+    <section class="proj"><div class="txt"><div class="num">02 · Análise de imagem</div><h2>Anali<span>sador</span></h2><p>Ferramenta que analisa a fotografia de quadros e trechos de filmes, identificando proporção de tela, composição, paleta de cores e direção da luz. Em vídeos, detecta os cortes e separa os planos. Todo o processamento ocorre no navegador.</p><div class="tags"><span>JavaScript</span><span>Visão computacional</span><span>Processamento no navegador</span></div><a class="link" href="https://anac-borba.github.io/Analisador-de-Fotografia/">→ Abrir o analisador</a></div>
+      <div class="shot"><div class="frame"><img src="img/analisador.jpg" alt="Analisador mostrando letterbox 2,39:1, sujeito no terço esquerdo e paleta" loading="lazy"></div></div></section>
+    <section class="proj"><div class="txt"><div class="num">03 · Sistemas distribuídos</div><h2>Render <span>farm</span></h2><p>Sistema que distribui a renderização de animações do Blender entre diversos computadores. Em caso de falha de uma máquina, as tarefas pendentes são redistribuídas automaticamente, sem perda nem duplicação de quadros.</p><div class="tags"><span>Python</span><span>FastAPI</span><span>SQLite</span></div><a class="link" href="https://github.com/anac-borba/render-farm">→ Ver no GitHub</a></div>
+      <div class="shot"><div class="frame"><img src="img/renderfarm.jpg" alt="Painel da render farm com três máquinas e a grade de quadros" loading="lazy"></div></div></section>
+    <section class="proj"><div class="txt"><div class="num">04 · Observabilidade</div><h2>Monitor <span>de erros</span></h2><p>Plataforma que captura os erros ocorridos no navegador dos usuários, agrupa ocorrências de mesma causa e emite alertas em caso de falhas novas ou recorrentes. Dados pessoais, como e-mail e CPF, são removidos antes do armazenamento.</p><div class="tags"><span>Node</span><span>TypeScript</span><span>LGPD</span></div><a class="link" href="https://github.com/anac-borba/monitor-de-erros">→ Ver no GitHub</a></div>
+      <div class="shot"><div class="frame"><img src="img/monitor.jpg" alt="Painel do monitor com erros agrupados e detalhe de um erro" loading="lazy"></div></div></section>
+    <section class="proj"><div class="txt"><div class="num">05 · Inteligência artificial</div><h2>Sa<span>bi</span></h2><p>Base de conhecimento com assistente de inteligência artificial, desenvolvida para a equipe de suporte técnico em que atuo como estagiária. Reúne guias, sugestões de resposta e análise do tom das mensagens. Por se tratar de uma ferramenta de uso interno, apresenta-se aqui apenas a sua descrição.</p><div class="tags"><span>Inteligência artificial</span><span>Produto</span><span>Uso interno</span></div></div>
+      <div class="shot"><div class="frame lumon"><div><b>Sabi</b><small>Uso interno · Imagens indisponíveis</small></div></div></div></section>
+  </div>
+
+  <style>
+  #contato{min-height:70vh;display:grid;place-items:center;text-align:center;padding:80px 6vw}
+  #contato h2{margin:0 0 16px;font:700 clamp(30px,5vw,64px)/1.05 Unbounded,sans-serif;text-transform:uppercase}
+  #contato a{color:var(--acc);font-size:18px}
+  footer{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--muted);padding:24px}
+  </style>
+  <section id="contato"><div><h2>Contato</h2><p style="color:var(--muted);margin:0 0 14px">Busco oportunidades de estágio em desenvolvimento, inteligência artificial ou tecnologia da informação.</p><a href="https://github.com/anac-borba">github.com/anac-borba</a></div></section>
+</main>
+<footer>Desenvolvido por Ana Clara Alcantara · 2026</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const body = document.body;
+
+// Textos entram quando aparecem na tela.
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.3 });
+document.querySelectorAll('.txt').forEach((t) => io.observe(t));
+
+// Prints inclinam e endireitam conforme a seção passa pela tela.
+const frames = [...document.querySelectorAll('.proj .frame')];
+function tilt() {
+  const h = innerHeight;
+  frames.forEach((f, i) => {
+    const r = f.getBoundingClientRect(), p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / h)); // -1 em cima, 0 no centro, 1 embaixo
+    const side = i % 2 ? -1 : 1;
+    f.style.transform = reduce ? 'none' : `rotateX(${p * 22}deg) rotateY(${p * 16 * side}deg) translateY(${p * 60}px) scale(${1 - Math.abs(p) * 0.08})`;
+  });
+}
+
+// Direção "Formas": tubos brilhantes flutuando, reagindo ao mouse e à rolagem.
+const canvas = document.getElementById('gl');
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { canvas.remove(); }
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+camera.position.set(0, 0, 18);
+const blobs = [];
+if (renderer) {
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  scene.add(new THREE.AmbientLight('#8a8fb0', 0.35));
+  const key = new THREE.DirectionalLight('#ffffff', 0.9); key.position.set(-5, 8, 10); scene.add(key);
+  [['#ffffff', 6, 6, 8], ['#c7ccff', -8, -4, 6], ['#ffffff', 0, 10, 4]].forEach(([c, x, y, z]) => { const l = new THREE.PointLight(c, 0.9, 40); l.position.set(x, y, z); scene.add(l); });
+  const mat = new THREE.MeshPhysicalMaterial({ color: '#2f313b', roughness: 0.32, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.08 });
+  let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const spots = [[-10.5, 5.5], [10.5, 5], [-10.5, -5], [10, -5.8], [1, 9.5], [-3, -9.8]]; // nas bordas, longe do texto
+  spots.forEach(([x, y], k) => {
+    const pts = []; for (let i = 0; i < 5; i++) pts.push(new THREE.Vector3((rnd() - 0.5) * 6, (rnd() - 0.5) * 5, (rnd() - 0.5) * 3));
+    const radius = 0.9 + rnd() * 0.5;
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, radius, 32, false), mat);
+    [pts[0], pts[4]].forEach((p) => { const c = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 16), mat); c.position.copy(p); m.add(c); }); // pontas arredondadas
+    m.position.set(x, y, -2 - rnd() * 3); m.userData = { x, y, r: rnd() * 6, sp: 0.15 + rnd() * 0.2 };
+    scene.add(m); blobs.push(m);
+  });
+}
+const mouse = { x: 0, y: 0 };
+addEventListener('pointermove', (e) => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; });
+function resize() { if (!renderer) return; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.position.z = innerWidth < 700 ? 26 : 18; camera.updateProjectionMatrix(); }
+function frame(ms) {
+  const t = ms / 1000, sc = scrollY / innerHeight;
+  if (renderer) {
+    blobs.forEach((b, i) => { const u = b.userData, k = reduce ? 0 : t * u.sp;
+      b.rotation.set(u.r + k * 0.6 + sc * 0.15, u.r * 0.7 + k * 0.4 + mouse.x * 0.4, k * 0.3);
+      b.position.set(u.x + Math.sin(k + i) * 0.4 + mouse.x * (1 + i % 3), u.y + Math.cos(k * 0.8 + i) * 0.4 - mouse.y * (1 + i % 2) + sc * (i % 2 ? 0.35 : 0.2), b.position.z); });
+    renderer.render(scene, camera);
+  }
+  tilt();
+  requestAnimationFrame(frame);
+}
+addEventListener('resize', resize); resize(); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
