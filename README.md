@@ -1,6 +1,6 @@
 # anac-borba.github.io
 
-Portfólio de Ana Clara Alcantara. Site estático (HTML, CSS e Three.js), publicado pelo GitHub Pages.
+Portfólio de Ana Clara Alcântara. Site estático (HTML, CSS e Three.js), publicado pelo GitHub Pages.
 
 ## Projetos apresentados
 
