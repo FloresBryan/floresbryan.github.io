@@ -7,7 +7,13 @@
 <meta name="description" content="Do analisador léxico à máquina virtual: como construí a Espiral, uma linguagem de programação em português inspirada em Outer Wilds.">
 <meta property="og:title" content="Como fiz uma linguagem de programação">
 <meta property="og:description" content="Do analisador léxico à máquina virtual: como construí a Espiral, uma linguagem em português inspirada em Outer Wilds.">
-<meta property="og:image" content="https://anac-borba.github.io/img/espiral.jpg">
+<meta property="og:image" content="https://anac-borba.github.io/img/previa/espiral.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://anac-borba.github.io/artigos/espiral/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://anac-borba.github.io/artigos/espiral/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B2D36'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23B9BEE8'%3EAC%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +33,7 @@ code{font:15px 'JetBrains Mono',monospace;background:rgba(255,255,255,.07);paddi
 pre{background:#1f2028;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px 20px;overflow:auto;font:14.5px/1.7 'JetBrains Mono',monospace;margin:0 0 22px}
 pre code{background:none;padding:0}
 figure{margin:28px 0}
-figure img{width:100%;border-radius:12px;display:block}
+figure img,video{width:100%;height:auto;border-radius:12px;display:block}
 figcaption{font-size:14px;color:#8f8ca3;margin-top:8px}
 ol,ul{padding-left:22px;margin:0 0 18px}
 li{margin-bottom:6px}
@@ -77,7 +83,7 @@ fim</code></pre>
 <p>Os sinais permitem que partes do programa conversem por frequências. Cada <code>transmitir</code> cria uma tarefa com a própria pilha, e a máquina virtual alterna entre elas a cada três instruções. Se todas ficarem esperando, o programa avisa: "silêncio no sistema solar".</p>
 
 <h2>6. O programa como espiral</h2>
-<figure><img src="demo.gif" alt="O playground: a espiral de pó acende enquanto o programa roda, e a linha do tempo volta passo a passo" loading="lazy"><figcaption>No playground, cada instrução vira um ponto da espiral e acende quando executa.</figcaption></figure>
+<figure><video src="demo.mp4" poster="demo-capa.jpg" width="900" height="534" autoplay muted loop playsinline aria-label="O playground: a espiral de pó acende enquanto o programa roda, e a linha do tempo volta passo a passo"></video><figcaption>No playground, cada instrução vira um ponto da espiral e acende quando executa.</figcaption></figure>
 <p>Cada instrução vira um ponto de uma espiral de Arquimedes que cresce do centro, e cada bloco abre uma espiral menor girando no sentido contrário, como as conversas nomai. Os pontos são desenhados como grãos de pó, e acendem na ordem em que o programa roda.</p>
 
 <h2>7. Ferramentas em volta</h2>

@@ -14,16 +14,23 @@
 <meta property="og:title" content="Ana Clara Alcântara · Portfólio">
 <meta property="og:description" content="Engenharia de Computação. Projetos de finanças, IA, sistemas distribuídos e observabilidade, todos com testes e documentação.">
 <meta property="og:url" content="https://anac-borba.github.io/">
-<meta property="og:image" content="https://anac-borba.github.io/img/tsumi-inicio.jpg">
+<meta property="og:image" content="https://anac-borba.github.io/img/previa/portfolio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ana Clara Alcântara, portfólio de Engenharia de Computação">
+<meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ana Clara Alcântara", "url": "https://anac-borba.github.io/", "jobTitle": "Estudante de Engenharia de Computação", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidade Federal de Goiás"}, "sameAs": ["https://github.com/anac-borba", "https://www.linkedin.com/in/anaalcantara03/"]}</script>
 <meta name="claude:search" content="Portfólio de uma estudante de Engenharia de Computação, com formas 3D brilhantes flutuando sobre cinza azulado e tipografia larga vazada. No topo, prints de três projetos em leque 3D; os prints entram inclinados e se endireitam conforme a página desce. Parecido com portfólios de designers e desenvolvedores front-end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#2B2D36;--ink:#ECEDF3;--muted:#A6A9BB;--acc:#B9BEE8;--line:rgba(255,255,255,.1)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;transition:background .5s}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .idioma{position:fixed;top:20px;right:22px;z-index:50;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;color:#e9e6f5;text-decoration:none;padding:9px 13px;border:1px solid rgba(233,230,245,.28);border-radius:999px;background:rgba(43,45,54,.55);backdrop-filter:blur(8px);transition:border-color .2s}
 .idioma:hover{border-color:rgba(233,230,245,.7)}
@@ -70,7 +77,7 @@ main{position:relative;z-index:2}
       <p>Estudante de Engenharia de Computação e estagiária de suporte técnico. Desenvolvo sistemas, ferramentas de inteligência artificial e aplicações voltadas à análise de imagem.</p>
       <div class="cta"><a href="#projetos">→ Conhecer os projetos</a><a href="#contato">→ Entrar em contato</a></div>
     </div>
-    <div class="stack" aria-hidden="true"><img src="img/renderfarm.jpg" alt=""><img src="img/analisador.jpg" alt=""><img src="img/tsumi-inicio.jpg" alt=""></div>
+    <div class="stack" aria-hidden="true"><img width="1200" height="882" src="img/renderfarm.jpg" alt=""><img width="1200" height="874" src="img/analisador.jpg" alt=""><img width="1200" height="750" src="img/tsumi-inicio.jpg" alt=""></div>
   </section>
 
   <style>
@@ -96,7 +103,7 @@ main{position:relative;z-index:2}
   </style>
   <div id="projetos">
     <section class="proj"><div class="txt"><div class="num">01 · Finanças pessoais</div><h2>Tsu<span>mi</span></h2><p>Aplicação de finanças pessoais que obtém as transações bancárias por meio do Open Finance e as organiza automaticamente por categoria. Opera somente em modo de leitura e conta com autenticação biométrica (WebAuthn) implementada do zero.</p><div class="tags"><span>TypeScript</span><span>WebAuthn</span><span>59 testes e teste de ponta a ponta</span></div><a class="link" href="https://anac-borba.github.io/Tsumi/">→ Abrir a demonstração</a> <a class="link" href="https://github.com/anac-borba/Tsumi">→ Ver no GitHub</a></div>
-      <div class="shot"><div class="frame"><img src="img/tsumi-inicio.jpg" alt="Tela inicial do Tsumi no computador, com o quanto ainda dá para gastar no mês" loading="lazy"></div></div></section>
+      <div class="shot"><div class="frame"><img width="1200" height="750" src="img/tsumi-inicio.jpg" alt="Tela inicial do Tsumi no computador, com o quanto ainda dá para gastar no mês" loading="lazy"></div></div></section>
 <style>
   .cine{max-width:1320px;margin:0 auto;padding:100px 6vw}
   .cine h2{margin:8px 0 14px;font:700 clamp(28px,4.2vw,56px)/1.05 'Unbounded Contorno',Unbounded,sans-serif;text-transform:uppercase}
@@ -111,21 +118,21 @@ main{position:relative;z-index:2}
   @media(max-width:860px){.cine .grade{grid-template-columns:minmax(0,1fr)}}
   </style>
     <section class="cine"><div class="txt"><div class="num">02 · Cinema</div><h2>Ferramentas <span>para cinema</span></h2><p>Quatro ferramentas que acompanham a imagem de um filme, do estudo de referências à correção de cor. Todas funcionam no navegador, sem enviar arquivos a um servidor.</p></div><div class="grade">
-      <article><img src="img/analisador.jpg" alt="Analisador mostrando letterbox 2,39:1, sujeito no terço esquerdo e paleta" loading="lazy"><h3>Analisador de Fotografia</h3><p>Mede proporção de tela, composição, paleta e direção da luz em quadros e trechos de filmes.</p><a class="link" href="https://anac-borba.github.io/Analisador-de-Fotografia/">→ Abrir</a> <a class="link" href="https://github.com/anac-borba/Analisador-de-Fotografia">→ Ver no GitHub</a></article>
-      <article><img src="img/previs.jpg" alt="Previs com a vista do set, a pirâmide de visão da câmera e o enquadramento em 2,39:1" loading="lazy"><h3>Previs 3D</h3><p>Monta a cena em 3D e mostra o enquadramento exato de uma lente e de um sensor reais.</p><a class="link" href="https://anac-borba.github.io/Previs-3D/">→ Abrir</a> <a class="link" href="https://github.com/anac-borba/Previs-3D">→ Ver no GitHub</a></article>
-      <article><img src="img/continuidade.jpg" alt="Comparador com dois takes sobrepostos por cortina e três diferenças numeradas" loading="lazy"><h3>Continuidade</h3><p>Compara dois takes do mesmo plano e aponta objetos, figurino, luz e câmera que mudaram.</p><a class="link" href="https://anac-borba.github.io/Comparador-de-Continuidade/">→ Abrir</a> <a class="link" href="https://github.com/anac-borba/Comparador-de-Continuidade">→ Ver no GitHub</a></article>
-      <article><img src="img/lut.jpg" alt="Gerador de LUT comparando antes e depois de um visual teal and orange" loading="lazy"><h3>Gerador de LUT</h3><p>Copia o visual de uma imagem de referência e gera uma LUT para DaVinci Resolve e Premiere.</p><a class="link" href="https://anac-borba.github.io/Gerador-de-LUT/">→ Abrir</a> <a class="link" href="https://github.com/anac-borba/Gerador-de-LUT">→ Ver no GitHub</a></article>
+      <article><img width="1200" height="874" src="img/analisador.jpg" alt="Analisador mostrando letterbox 2,39:1, sujeito no terço esquerdo e paleta" loading="lazy"><h3>Analisador de Fotografia</h3><p>Mede proporção de tela, composição, paleta e direção da luz em quadros e trechos de filmes.</p><a class="link" href="https://anac-borba.github.io/Analisador-de-Fotografia/">→ Abrir</a> <a class="link" href="https://github.com/anac-borba/Analisador-de-Fotografia">→ Ver no GitHub</a></article>
+      <article><img width="1440" height="900" src="img/previs.jpg" alt="Previs com a vista do set, a pirâmide de visão da câmera e o enquadramento em 2,39:1" loading="lazy"><h3>Previs 3D</h3><p>Monta a cena em 3D e mostra o enquadramento exato de uma lente e de um sensor reais.</p><a class="link" href="https://anac-borba.github.io/Previs-3D/">→ Abrir</a> <a class="link" href="https://github.com/anac-borba/Previs-3D">→ Ver no GitHub</a></article>
+      <article><img width="1440" height="900" src="img/continuidade.jpg" alt="Comparador com dois takes sobrepostos por cortina e três diferenças numeradas" loading="lazy"><h3>Continuidade</h3><p>Compara dois takes do mesmo plano e aponta objetos, figurino, luz e câmera que mudaram.</p><a class="link" href="https://anac-borba.github.io/Comparador-de-Continuidade/">→ Abrir</a> <a class="link" href="https://github.com/anac-borba/Comparador-de-Continuidade">→ Ver no GitHub</a></article>
+      <article><img width="1440" height="900" src="img/lut.jpg" alt="Gerador de LUT comparando antes e depois de um visual teal and orange" loading="lazy"><h3>Gerador de LUT</h3><p>Copia o visual de uma imagem de referência e gera uma LUT para DaVinci Resolve e Premiere.</p><a class="link" href="https://anac-borba.github.io/Gerador-de-LUT/">→ Abrir</a> <a class="link" href="https://github.com/anac-borba/Gerador-de-LUT">→ Ver no GitHub</a></article>
     </div></section>
     <section class="proj"><div class="txt"><div class="num">03 · Sistemas distribuídos</div><h2>Render <span>farm</span></h2><p>Sistema que distribui a renderização de animações do Blender entre diversos computadores. Em caso de falha de uma máquina, as tarefas pendentes são redistribuídas automaticamente, sem perda nem duplicação de quadros.</p><div class="tags"><span>Python</span><span>FastAPI</span><span>SQLite</span></div><a class="link" href="https://anac-borba.github.io/render-farm/">→ Abrir a demonstração</a> <a class="link" href="https://github.com/anac-borba/render-farm">→ Ver no GitHub</a></div>
-      <div class="shot"><div class="frame"><img src="img/renderfarm.jpg" alt="Painel da render farm com três máquinas e a grade de quadros" loading="lazy"></div></div></section>
+      <div class="shot"><div class="frame"><img width="1200" height="882" src="img/renderfarm.jpg" alt="Painel da render farm com três máquinas e a grade de quadros" loading="lazy"></div></div></section>
     <section class="proj"><div class="txt"><div class="num">04 · Consenso distribuído</div><h2>KV <span>Raft</span></h2><p>Banco de dados chave-valor distribuído com o algoritmo de consenso Raft implementado do zero em Go. Os nós elegem um líder, replicam um log e continuam funcionando quando parte do cluster cai, sem perder escritas confirmadas. A demonstração roda o cluster no navegador via WebAssembly.</p><div class="tags"><span>Go</span><span>Raft</span><span>WebAssembly</span></div><a class="link" href="https://anac-borba.github.io/kv-raft/">→ Abrir a demonstração</a> <a class="link" href="https://github.com/anac-borba/kv-raft">→ Ver no GitHub</a> <a class="link" href="artigos/kv-raft/">→ Ler o artigo</a></div>
-      <div class="shot"><div class="frame"><img src="img/kvraft.jpg" alt="Demonstração do KV Raft com cinco nós, um fora do ar, o novo líder e os logs de cada nó" loading="lazy"></div></div></section>
+      <div class="shot"><div class="frame"><img width="1440" height="940" src="img/kvraft.jpg" alt="Demonstração do KV Raft com cinco nós, um fora do ar, o novo líder e os logs de cada nó" loading="lazy"></div></div></section>
     <section class="proj"><div class="txt"><div class="num">05 · Linguagens de programação</div><h2>Espi<span>ral</span></h2><p>Linguagem de programação em português, inspirada em Outer Wilds, com compilador para bytecode e máquina virtual próprios. Os programas podem rodar em um loop temporal, em que só sobrevive o que é lembrado, e usar valores quânticos que só se definem quando observados. O código também é desenhado como uma espiral, e um depurador permite voltar no tempo passo a passo.</p><div class="tags"><span>TypeScript</span><span>Compiladores</span><span>Máquina virtual</span></div><a class="link" href="https://anac-borba.github.io/Espiral/">→ Abrir o playground</a> <a class="link" href="https://github.com/anac-borba/Espiral">→ Ver no GitHub</a> <a class="link" href="artigos/espiral/">→ Ler o artigo</a> <a class="link" href="https://marketplace.visualstudio.com/items?itemName=anac-borba.espiral-linguagem">→ Extensão para VS Code</a></div>
-      <div class="shot"><div class="frame"><img src="img/espiral.jpg" alt="Playground da Espiral com o código, a espiral do programa e a linha do tempo da execução" loading="lazy"></div></div></section>
+      <div class="shot"><div class="frame"><img width="1440" height="860" src="img/espiral.jpg" alt="Playground da Espiral com o código, a espiral do programa e a linha do tempo da execução" loading="lazy"></div></div></section>
     <section class="proj"><div class="txt"><div class="num">06 · Observabilidade</div><h2>Monitor <span>de erros</span></h2><p>Plataforma que captura os erros ocorridos no navegador dos usuários, agrupa ocorrências de mesma causa e emite alertas em caso de falhas novas ou recorrentes. Dados pessoais, como e-mail e CPF, são removidos antes do armazenamento.</p><div class="tags"><span>Node</span><span>TypeScript</span><span>LGPD</span></div><a class="link" href="https://anac-borba.github.io/monitor-de-erros/">→ Abrir a demonstração</a> <a class="link" href="https://github.com/anac-borba/monitor-de-erros">→ Ver no GitHub</a></div>
-      <div class="shot"><div class="frame"><img src="img/monitor.jpg" alt="Painel do monitor com erros agrupados e detalhe de um erro" loading="lazy"></div></div></section>
+      <div class="shot"><div class="frame"><img width="1200" height="800" src="img/monitor.jpg" alt="Painel do monitor com erros agrupados e detalhe de um erro" loading="lazy"></div></div></section>
     <section class="proj"><div class="txt"><div class="num">07 · Inteligência artificial</div><h2>Sa<span>bi</span></h2><p>Base de conhecimento com assistente de inteligência artificial, inspirada na rotina de uma equipe de suporte técnico. Reúne guias, busca híbrida que explica o resultado, rascunho de resposta e métricas da qualidade da busca. A versão pública usa apenas dados fictícios.</p><div class="tags"><span>React</span><span>Busca híbrida</span><span>Acessibilidade WCAG AA</span></div><a class="link" href="https://anac-borba.github.io/Sabi/">→ Abrir a demonstração</a> <a class="link" href="https://github.com/anac-borba/Sabi">→ Ver no GitHub</a></div>
-      <div class="shot"><div class="frame"><img src="img/sabi.jpg" alt="Tela inicial do Sabi com perguntas de exemplo e busca" loading="lazy"></div></div></section>
+      <div class="shot"><div class="frame"><img width="1280" height="820" src="img/sabi.jpg" alt="Tela inicial do Sabi com perguntas de exemplo e busca" loading="lazy"></div></div></section>
   </div>
 
   <style>
@@ -162,9 +169,10 @@ function tilt() {
 // Direção "Formas": tubos brilhantes flutuando, reagindo ao mouse e à rolagem.
 const canvas = document.getElementById('gl');
 let renderer = null;
+// Se o three.js não carregar (CDN fora do ar, rede bloqueada), a página segue sem as formas.
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { canvas.remove(); }
-const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-camera.position.set(0, 0, 18);
+const scene = renderer && new THREE.Scene(), camera = renderer && new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+if (camera) camera.position.set(0, 0, 18);
 const blobs = [];
 if (renderer) {
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));

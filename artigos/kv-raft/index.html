@@ -7,7 +7,13 @@
 <meta name="description" content="Eleição de líder, replicação do log, fotografias e leituras por ReadIndex: como implementei o algoritmo Raft do zero em Go.">
 <meta property="og:title" content="Como fiz um banco de dados que sobrevive a quedas">
 <meta property="og:description" content="Eleição de líder, replicação do log, fotografias e leituras por ReadIndex: o algoritmo Raft do zero em Go.">
-<meta property="og:image" content="https://anac-borba.github.io/img/kvraft.jpg">
+<meta property="og:image" content="https://anac-borba.github.io/img/previa/kv-raft.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://anac-borba.github.io/artigos/kv-raft/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://anac-borba.github.io/artigos/kv-raft/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B2D36'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23B9BEE8'%3EAC%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +33,7 @@ code{font:15px 'JetBrains Mono',monospace;background:rgba(255,255,255,.07);paddi
 pre{background:#1f2028;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px 20px;overflow:auto;font:14.5px/1.7 'JetBrains Mono',monospace;margin:0 0 22px}
 pre code{background:none;padding:0}
 figure{margin:28px 0}
-figure img{width:100%;border-radius:12px;display:block}
+figure img,video{width:100%;height:auto;border-radius:12px;display:block}
 figcaption{font-size:14px;color:#8f8ca3;margin-top:8px}
 ol,ul{padding-left:22px;margin:0 0 18px}
 li{margin-bottom:6px}
@@ -45,7 +51,7 @@ li{margin-bottom:6px}
 <p>Um banco de dados em uma máquina só é simples: se ela cair, tudo para. Para continuar funcionando, os dados precisam estar copiados em várias máquinas. Só que copiar cria um problema novo: e se duas máquinas aceitarem valores diferentes para a mesma chave ao mesmo tempo? Elas precisam <em>concordar</em> sobre a ordem de todas as operações, mesmo com quedas e com a rede dividida. Isso se chama consenso.</p>
 <p>Escolhi o Raft porque ele foi desenhado para ser entendido. O artigo de Ongaro e Ousterhout divide o problema em três partes: eleger um líder, replicar um log e garantir que nada confirmado se perca.</p>
 
-<figure><img src="demo.gif" alt="Demonstração: cinco nós, o líder cai, outro é eleito e os logs continuam iguais" loading="lazy"><figcaption>Na demonstração, o código Go roda no navegador. Dá para derrubar o líder e ver a eleição.</figcaption></figure>
+<figure><video src="demo.mp4" poster="demo-capa.jpg" width="900" height="562" autoplay muted loop playsinline aria-label="Demonstração: cinco nós, o líder cai, outro é eleito e os logs continuam iguais"></video><figcaption>Na demonstração, o código Go roda no navegador. Dá para derrubar o líder e ver a eleição.</figcaption></figure>
 
 <h2>1. Eleger um líder</h2>
 <p>Cada nó é seguidor, candidato ou líder. O líder manda batimentos a cada 50 ms. Se um seguidor passa um tempo sem ouvir o líder, sorteado entre 150 e 300 ms, ele vira candidato: aumenta o <em>termo</em> (um número que funciona como relógio lógico) e pede votos. Quem recebe votos da maioria vira líder.</p>

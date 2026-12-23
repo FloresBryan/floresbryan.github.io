@@ -83,6 +83,10 @@ TEXTOS = {
     '>Contato<': '>Contact<',
     'Busco oportunidades de estágio em desenvolvimento, inteligência artificial ou tecnologia da informação.': 'I am looking for internship opportunities in software development, artificial intelligence or information technology.',
     '>Currículo<': '>Résumé (PT)<',
+    'img/previa/portfolio.jpg': 'img/previa/portfolio-en.jpg',
+    'content="Ana Clara Alcântara, portfólio de Engenharia de Computação"': 'content="Ana Clara Alcântara, Computer Engineering portfolio"',
+    '<meta property="og:locale" content="pt_BR">': '<meta property="og:locale" content="en_US">',
+    '"jobTitle": "Estudante de Engenharia de Computação"': '"jobTitle": "Computer Engineering student"',
     'Desenvolvido por Ana Clara Alcântara · 2026': 'Built by Ana Clara Alcântara · 2026',
 }
 
@@ -99,6 +103,7 @@ def main():
     # caminhos relativos passam a apontar um nível acima
     en = re.sub(r'(src|href)="(img/|fonts/|curriculo-|resume-|artigos/)', r'\1="../\2', en)
     en = en.replace('url(fonts/', 'url(../fonts/')
+    en = en.replace('"url": "https://anac-borba.github.io/"', '"url": "https://anac-borba.github.io/en/"')
     en = en.replace('content="https://anac-borba.github.io/"', 'content="https://anac-borba.github.io/en/"')
     en = en.replace('<link rel="canonical" href="https://anac-borba.github.io/">', '<link rel="canonical" href="https://anac-borba.github.io/en/">')
     en = en.replace('<a class="idioma" href="en/" hreflang="en" lang="en">EN</a>', '<a class="idioma" href="../" hreflang="pt-BR" lang="pt-BR">PT</a>')
