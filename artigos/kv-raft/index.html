@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como fiz um banco de dados que sobrevive a quedas · Ana Clara Alcântara</title>
+<meta name="description" content="Eleição de líder, replicação do log, fotografias e leituras por ReadIndex: como implementei o algoritmo Raft do zero em Go.">
+<meta property="og:title" content="Como fiz um banco de dados que sobrevive a quedas">
+<meta property="og:description" content="Eleição de líder, replicação do log, fotografias e leituras por ReadIndex: o algoritmo Raft do zero em Go.">
+<meta property="og:image" content="https://anac-borba.github.io/img/kvraft.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B2D36'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23B9BEE8'%3EAC%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#2B2D36;color:#e9e6f5;font:18px/1.75 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:72px 24px 96px}
+a{color:#b9bee8}
+.voltar{font-size:14px;color:#a9a6bb;text-decoration:none}
+.voltar:hover{color:#e9e6f5}
+.rot{margin-top:48px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#b9bee8;font-weight:600}
+h1{font-family:Unbounded,Inter,sans-serif;font-weight:600;font-size:clamp(32px,5vw,48px);line-height:1.1;letter-spacing:-.01em;margin:12px 0 18px}
+.lead{font-size:20px;color:#c9c6da}
+.meta{font-size:14px;color:#8f8ca3;margin-bottom:40px}
+h2{font-size:24px;margin:52px 0 10px;letter-spacing:-.01em}
+p{margin:0 0 18px}
+code{font:15px 'JetBrains Mono',monospace;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:5px}
+pre{background:#1f2028;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px 20px;overflow:auto;font:14.5px/1.7 'JetBrains Mono',monospace;margin:0 0 22px}
+pre code{background:none;padding:0}
+figure{margin:28px 0}
+figure img{width:100%;border-radius:12px;display:block}
+figcaption{font-size:14px;color:#8f8ca3;margin-top:8px}
+ol,ul{padding-left:22px;margin:0 0 18px}
+li{margin-bottom:6px}
+.fim{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:16px}
+</style>
+</head>
+<body>
+<main>
+<a class="voltar" href="../../">← Voltar ao portfólio</a>
+<div class="rot">Artigo · KV Raft</div>
+<h1>Como fiz um banco de dados que sobrevive a quedas</h1>
+<p class="lead">Cinco máquinas, uma pode cair a qualquer momento, e nenhuma escrita confirmada pode se perder. É o problema que o algoritmo Raft resolve, e eu o implementei do zero em Go.</p>
+<div class="meta">Ana Clara Alcântara · dezembro de 2026</div>
+
+<p>Um banco de dados em uma máquina só é simples: se ela cair, tudo para. Para continuar funcionando, os dados precisam estar copiados em várias máquinas. Só que copiar cria um problema novo: e se duas máquinas aceitarem valores diferentes para a mesma chave ao mesmo tempo? Elas precisam <em>concordar</em> sobre a ordem de todas as operações, mesmo com quedas e com a rede dividida. Isso se chama consenso.</p>
+<p>Escolhi o Raft porque ele foi desenhado para ser entendido. O artigo de Ongaro e Ousterhout divide o problema em três partes: eleger um líder, replicar um log e garantir que nada confirmado se perca.</p>
+
+<figure><img src="demo.gif" alt="Demonstração: cinco nós, o líder cai, outro é eleito e os logs continuam iguais" loading="lazy"><figcaption>Na demonstração, o código Go roda no navegador. Dá para derrubar o líder e ver a eleição.</figcaption></figure>
+
+<h2>1. Eleger um líder</h2>
+<p>Cada nó é seguidor, candidato ou líder. O líder manda batimentos a cada 50 ms. Se um seguidor passa um tempo sem ouvir o líder, sorteado entre 150 e 300 ms, ele vira candidato: aumenta o <em>termo</em> (um número que funciona como relógio lógico) e pede votos. Quem recebe votos da maioria vira líder.</p>
+<p>O sorteio do tempo é o que evita que todos se candidatem juntos e dividam os votos para sempre. E um nó só vota em quem tem o log pelo menos tão atualizado quanto o seu, o que impede um nó atrasado de virar líder e apagar o que os outros já confirmaram.</p>
+
+<h2>2. Replicar o log</h2>
+<p>Toda escrita vira uma entrada no log do líder, que a envia aos seguidores junto com o índice e o termo da entrada anterior. Se o seguidor não tem aquela entrada anterior, ele recusa, e o líder recua até achar o ponto em que os dois concordam. Para não recuar uma entrada por vez, o seguidor já responde de onde o líder deve recomeçar.</p>
+<pre><code>// Simplificado de raft/raft.go: uma entrada do termo atual está confirmada quando a maioria a tem.
+for i := n.ultimoIndice(); i &gt; n.commit; i-- {
+    if n.termoEm(i) != n.termo { break }
+    if quantosTem(i) &gt;= n.maioria() { n.commit = i; break }
+}</code></pre>
+<p>O detalhe mais sutil está nessa regra: o líder só conta réplicas de entradas do <em>próprio</em> termo. Uma entrada de um termo antigo pode estar na maioria e mesmo assim ser substituída. Por isso, todo líder grava uma entrada vazia assim que assume: quando ela é confirmada, as anteriores vão junto.</p>
+
+<h2>3. Testar o que dá errado</h2>
+<p>Os erros de um algoritmo distribuído aparecem nas falhas, e falhas reais são difíceis de repetir. Então criei uma rede simulada, dentro do processo, que entrega mensagens com atraso, derruba nós, isola o líder e divide o cluster ao meio. Os testes conferem as garantias do Raft: no máximo um líder por termo, logs iguais em todos os nós e nenhuma escrita confirmada perdida depois de uma queda. Tudo roda com o detector de condições de corrida do Go, três vezes seguidas, no CI.</p>
+<p>Os testes acharam um bug que eu não teria visto: um cluster de um nó só nunca confirmava nada, porque a confirmação só avançava quando chegavam respostas de outros nós, e não havia outros. A correção foi uma linha, e o teste ficou para sempre.</p>
+
+<h2>4. Leituras sem gravar no log</h2>
+<p>Ler parece fácil, mas um líder isolado pode achar que ainda é líder e devolver um valor velho. A primeira versão resolvia isso passando toda leitura pelo log, o que é correto, mas grava em disco a cada leitura.</p>
+<p>Troquei pelo ReadIndex: o líder anota até onde está confirmado, manda uma rodada de batimentos e só responde se a maioria confirmar que ele ainda é líder. Depois espera a aplicação chegar naquele ponto e lê o estado local. Continua correto e não aumenta o log. Um teste isola o líder numa minoria e confere que ele recusa a leitura.</p>
+
+<h2>5. Um log que não cresce para sempre</h2>
+<p>Sem compactação, o log cresce sem parar, e um nó que volta depois de muito tempo precisa receber tudo desde o começo. A cada tantas entradas, o estado vira uma <em>fotografia</em> (snapshot) e as entradas até ali são descartadas. O log passa a começar num índice de base. Se um seguidor precisa de algo que o líder já descartou, recebe a fotografia inteira.</p>
+<p>A fotografia é gravada no mesmo arquivo do log, de forma atômica: escreve num arquivo temporário, força a gravação no disco, renomeia por cima do antigo e força de novo a gravação da pasta. Se a energia cair no meio, fica a versão antiga inteira, nunca uma metade.</p>
+
+<h2>6. O código de verdade no navegador</h2>
+<p>Para a demonstração, compilei o mesmo código Go para WebAssembly e rodei o cluster de cinco nós na página, com a rede simulada. A interface só desenha o estado. O que aparece na tela é exatamente o que os testes verificam.</p>
+
+<h2>O que aprendi</h2>
+<ul>
+<li><strong>Os detalhes são o algoritmo.</strong> A regra de só confirmar entradas do termo atual parece uma nota de rodapé, e sem ela o banco perde dados.</li>
+<li><strong>Falha precisa ser reproduzível.</strong> A rede simulada transformou cenários raros em testes que rodam em segundos.</li>
+<li><strong>Correto primeiro, rápido depois.</strong> As leituras pelo log vieram antes do ReadIndex, e os testes que já existiam garantiram que a otimização não quebrou nada.</li>
+</ul>
+
+<div class="fim">O código está no <a href="https://github.com/anac-borba/kv-raft">GitHub</a>, com as <a href="https://github.com/anac-borba/kv-raft/tree/main/docs/decisoes">decisões técnicas</a> registradas. Dá para derrubar nós na <a href="https://anac-borba.github.io/kv-raft/">demonstração</a>.</div>
+</main>
+</body>
+</html>
