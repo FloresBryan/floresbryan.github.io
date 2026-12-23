@@ -11,8 +11,8 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 TEXTOS = {
     # cabeçalho e metadados
     'Ana Clara Alcântara · Portfólio': 'Ana Clara Alcântara · Portfolio',
-    'Estudante de Engenharia de Computação em busca de estágio em desenvolvimento, IA ou TI. Projetos: Tsumi, Sabi, Render farm, Monitor de erros e Analisador de fotografia.':
-        'Computer Engineering student looking for an internship in software development, AI or IT. Projects: Tsumi, Sabi, Render farm, Error monitor and Photography analyzer.',
+    'Estudante de Engenharia de Computação em busca de estágio em desenvolvimento, IA ou TI. Projetos: Tsumi, Vellum, Render farm, Monitor de erros e Analisador de fotografia.':
+        'Computer Engineering student looking for an internship in software development, AI or IT. Projects: Tsumi, Vellum, Render farm, Error monitor and Photography analyzer.',
     'Engenharia de Computação. Projetos de finanças, IA, sistemas distribuídos e observabilidade, todos com testes e documentação.':
         'Computer Engineering. Projects in finance, AI, distributed systems and observability, all with tests and documentation.',
     '<span class="o">Engenharia de</span> <span class="f">Computação</span>': '<span class="o">Computer</span> <span class="f">Engineering</span>',
@@ -72,13 +72,13 @@ TEXTOS = {
         'Platform that captures errors in users’ browsers, groups occurrences with the same cause and sends alerts for new or recurring failures. Personal data, such as e-mail addresses and Brazilian ID numbers, is removed before storage.',
     '>LGPD<': '>Privacy (LGPD)<',
     'Painel do monitor com erros agrupados e detalhe de um erro': 'Monitor dashboard with grouped errors and the detail of one error',
-    # Sabi
+    # Vellum
     '07 · Inteligência artificial': '07 · Artificial intelligence',
     'Base de conhecimento com assistente de inteligência artificial, inspirada na rotina de uma equipe de suporte técnico. Reúne guias, busca híbrida que explica o resultado, rascunho de resposta e métricas da qualidade da busca. A versão pública usa apenas dados fictícios.':
         'Knowledge base with an artificial intelligence assistant, inspired by the routine of a technical support team. It brings together guides, hybrid search that explains its results, reply drafts and search quality metrics. The public version uses fictional data only.',
     '>Busca híbrida<': '>Hybrid search<',
     '>Acessibilidade WCAG AA<': '>WCAG AA accessibility<',
-    'Tela inicial do Sabi com perguntas de exemplo e busca': 'Sabi home screen with sample questions and search',
+    'Tela inicial do Vellum com perguntas de exemplo e busca': 'Vellum home screen with sample questions and search',
     # Contato
     '>Contato<': '>Contact<',
     'Busco oportunidades de estágio em desenvolvimento, inteligência artificial ou tecnologia da informação.': 'I am looking for internship opportunities in software development, artificial intelligence or information technology.',
